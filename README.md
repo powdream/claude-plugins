@@ -44,6 +44,20 @@ cmux workspace helpers:
 /plugin install cmux-tools@claude-plugins
 ```
 
+### rex-tools
+
+Rex helpers:
+
+- **rex-restart-session** (skill): restarts a named, running Claude Code session
+  in Rex with `/restart`, keeping its conversation. `/restart` refuses to run
+  while Remote Control is connected, so it disconnects Remote Control first and
+  re-attaches it afterwards (the claude.ai address changes). It types only when
+  the session is idle and the input box is empty.
+
+```bash
+/plugin install rex-tools@claude-plugins
+```
+
 ### markdown-tools
 
 View or open Markdown files: surface full content over remote control, or open

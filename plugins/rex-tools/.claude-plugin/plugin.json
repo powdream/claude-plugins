@@ -1,0 +1,5 @@
+{
+  "name": "rex-tools",
+  "description": "Rex helpers: restart a named, running Claude Code session in Rex with /restart and re-attach Remote Control",
+  "version": "0.1.0"
+}
