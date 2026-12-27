@@ -1,0 +1,5 @@
+{
+  "name": "remote-login",
+  "description": "Log gcloud or AWS SSO in on this machine using the browser of another device (a phone), over remote control",
+  "version": "0.1.0"
+}

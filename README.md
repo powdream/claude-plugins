@@ -44,6 +44,16 @@ cmux workspace helpers:
 /plugin install cmux-tools@claude-plugins
 ```
 
+### remote-login
+
+- **remote-login** (skill): logs `gcloud` (`gcloud auth login`, `application-default login`) or AWS SSO
+  (`aws sso login --sso-session`) in on this machine while the sign-in happens in
+  the browser of another device, such as the phone you use for remote control.
+
+```bash
+/plugin install remote-login@claude-plugins
+```
+
 ### rex-tools
 
 Rex helpers:

@@ -51,6 +51,11 @@
       "name": "rex-tools",
       "source": "./plugins/rex-tools",
       "description": "Rex helpers: restart a named, running Claude Code session in Rex with /restart and re-attach Remote Control"
+    },
+    {
+      "name": "remote-login",
+      "source": "./plugins/remote-login",
+      "description": "Log gcloud or AWS SSO in on this machine using the browser of another device (a phone), over remote control"
     }
   ]
 }
