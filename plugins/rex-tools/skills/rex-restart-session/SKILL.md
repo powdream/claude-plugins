@@ -39,7 +39,11 @@ requires short foreground calls.
    (`bridgeSessionId` becomes null).
 4. Types `/restart` and prints the result line (for example
    `Successfully updated from 2.1.352 to version 2.1.353`).
-5. If Remote Control was connected before: types `/remote-control` again and
+5. If the session asks how to resume (old, large sessions), picks
+   `Resume full session as-is`. It never picks the summary, which replaces the
+   conversation and cannot be undone. The full session uses more of the usage
+   limit; say so when the script printed `resume dialog:`.
+6. If Remote Control was connected before: types `/remote-control` again and
    prints the new `https://claude.ai/code/<id>` address.
 
 ## Guards

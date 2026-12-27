@@ -6,6 +6,8 @@ set -euo pipefail
 #
 # /restart refuses to run while Remote Control is connected, so the script
 # disconnects Remote Control first, restarts, then connects it again.
+# An old, large session asks how to resume after /restart; the script answers
+# "Resume full session as-is", which keeps the conversation unchanged.
 # The claude.ai address of the session changes on reconnect.
 #
 # Usage: restart-session.sh [--dry-run] <session-name>
@@ -15,6 +17,8 @@ set -euo pipefail
 
 SESSIONS_DIR="${CLAUDE_SESSIONS_DIR:-$HOME/.claude/sessions}"
 TIMEOUT_SECONDS=30
+# Seconds the session must stay idle before /restart counts as finished.
+SETTLE_SECONDS=5
 
 dry_run=false
 target_name=""
@@ -54,6 +58,7 @@ main() {
 
   local restart_ok=true
   restart_session || restart_ok=false
+  wait_until_settled || restart_ok=false
 
   if [[ "$had_remote_control" == true ]]; then
     connect_remote_control
@@ -272,6 +277,9 @@ is_bridge_empty() {
 }
 
 # Disconnects Remote Control through the /remote-control dialog.
+#
+# Outputs:
+#   Prints "remote control: disconnected" when the connection is gone
 disconnect_remote_control() {
   local _
   send_slash /remote-control
@@ -322,6 +330,67 @@ print_restart_output() {
 #   0 when a result line exists, 1 otherwise
 has_restart_result() {
   print_restart_output | grep -q '⎿'
+}
+
+# Tells whether the "how to resume" dialog is on screen.
+#
+# Returns:
+#   0 when the dialog is on screen, 1 otherwise
+is_resume_dialog_visible() {
+  local screen
+  is_idle && return 1
+  screen=$(print_screen | tail -n 8)
+  grep -Eq '^ +(❯ )?2\. Resume full session as-is' <<<"$screen" &&
+    grep -q 'enter to confirm' <<<"$screen"
+}
+
+# Tells whether the resume dialog has the cursor on the full-session option.
+#
+# Returns:
+#   0 when the cursor is on it, 1 otherwise
+is_dialog_on_full_resume() {
+  print_screen | tail -n 8 | grep -Eq '^ +❯ 2\. Resume full session as-is'
+}
+
+# Answers the resume dialog with "Resume full session as-is".
+#
+# Outputs:
+#   Prints "resume dialog: chose the full session" after pressing Enter
+choose_full_resume() {
+  local _
+  for _ in 1 2 3; do
+    is_dialog_on_full_resume && break
+    rex_key down
+    sleep 1
+  done
+  is_dialog_on_full_resume || die "resume dialog: could not select the full session; answer it by hand"
+  rex_key enter
+  echo "resume dialog: chose the full session"
+}
+
+# Waits until the restarted session stays idle, answering the resume dialog
+# when it appears. The dialog can show up shortly after the result line.
+#
+# Returns:
+#   0 when the session settled, 1 on timeout
+wait_until_settled() {
+  local waited=0 calm=0
+  while ((calm < SETTLE_SECONDS)); do
+    if is_resume_dialog_visible; then
+      choose_full_resume
+      calm=0
+    elif is_idle; then
+      calm=$((calm + 1))
+    else
+      calm=0
+    fi
+    if ((waited >= TIMEOUT_SECONDS)); then
+      echo "restart: the session did not become idle within ${TIMEOUT_SECONDS}s" >&2
+      return 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
 }
 
 # Sends /restart and prints its result line.
