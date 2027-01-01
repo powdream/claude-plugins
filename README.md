@@ -81,10 +81,11 @@ locally in the macOS default app.
 
 GitHub pull request helpers:
 
-- **pr-rewrite** (skill): rewrites a PR title and body down to the shortest form
-  a reviewer can still decide from — Why / What / How, matched to the repo's own
-  title and body convention, with extra sections only when they carry
-  information the reader cannot get elsewhere.
+- **pr-rewrite** (skill): rewrites a PR title and body so that an engineer new
+  to the repository understands what changes in behaviour, why, and how —
+  matched to the repo's own title and body convention, within a character
+  budget, with diagrams and tables before text, and without Claude attribution
+  lines.
 - **pr-stack** (skill): maintains the `## スタック（PR シリーズ）` section
   across a chain of stacked PRs, carrying merged ancestors forward and
   preserving the rest of each body.

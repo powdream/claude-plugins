@@ -1,5 +1,5 @@
 {
   "name": "pr-tools",
-  "description": "GitHub pull request helpers: rewrite a PR title and body into the repository's own skeleton (PR template or merged-PR pattern, Why/What/How when it has none) carrying only what the diff cannot show, maintain a stacked-PR series section across a chain of PRs, and open a PR in Google Chrome",
-  "version": "0.5.0"
+  "description": "GitHub pull request helpers: rewrite a PR title and body into the repository's own skeleton so that a newcomer understands what changes in behaviour, why, and how (diagrams and tables first, a character budget, no Claude attribution), maintain a stacked-PR series section across a chain of PRs, and open a PR in Google Chrome",
+  "version": "0.6.0"
 }
